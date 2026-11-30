@@ -3,6 +3,8 @@
 *.out
 build/
 output/
+visualizer-lib/
+visualizer-lib/build//external/
 visualizer-lib/*
 tests/
 legacy/
