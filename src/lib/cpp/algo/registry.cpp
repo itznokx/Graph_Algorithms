@@ -53,11 +53,11 @@ const std::vector<AlgoInfo>& algorithm_registry() {
             false,
             FrontierKind::MinHeap,
             {""},
-            nullptr
+            &run_prim
         },
         {
             "dijkstra",
-            "Dijkstra Even Obsession",
+            "Dijkstra",
             true,
             true,
             false,
