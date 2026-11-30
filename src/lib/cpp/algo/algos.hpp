@@ -9,5 +9,7 @@ Trace run_bfs(const Graph& g, const AlgoParams& params);
 Trace run_dfs(const Graph& g, const AlgoParams& params);
 Trace run_topo(const Graph& g, const AlgoParams& params);
 Trace run_prim(const Graph& g, const AlgoParams& params);
+Trace run_dijkstra(const Graph& g, const AlgoParams& params);
+Trace run_prim(const Graph& g, const AlgoParams& params);
 
 }

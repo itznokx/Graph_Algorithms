@@ -1,5 +1,6 @@
 #include "algo/registry.hpp"
 #include "algo/algos.hpp"
+#include "algos.hpp"
 #include "trace.hpp"
 
 namespace gv {
@@ -44,16 +45,27 @@ const std::vector<AlgoInfo>& algorithm_registry() {
         },
         {
             "prim",
-            "PRIM",
+            "Prim",
+            true,
             false,
             false,
-            false,
-            false,
+            true,
             false,
             FrontierKind::MinHeap,
             {""},
-            &run_prim
-
+            nullptr
+        },
+        {
+            "dijkstra",
+            "Dijkstra Even Obsession",
+            true,
+            true,
+            false,
+            false,
+            true,
+            FrontierKind::MinHeap,
+            {""},
+            &run_dijkstra
         }
     };
     return reg;
@@ -81,4 +93,4 @@ std::string validate(const Graph& g, const AlgoInfo& info, const AlgoParams& par
     return "";
 }
 
-} // namespace gv
+}
