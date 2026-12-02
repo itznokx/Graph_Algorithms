@@ -66,6 +66,18 @@ const std::vector<AlgoInfo>& algorithm_registry() {
             FrontierKind::MinHeap,
             {""},
             &run_dijkstra
+        },
+        {
+            "route-change",
+            "Desvio de Rota",
+            true,
+            true,
+            false,
+            true,
+            true,
+            FrontierKind::MinHeap,
+            {""},
+            &run_route_change
         }
     };
     return reg;
@@ -89,6 +101,9 @@ std::string validate(const Graph& g, const AlgoInfo& info, const AlgoParams& par
     }
     if (params.target != kNoNode && !g.has_node(params.target)) {
         return "no de destino invalido";
+    }
+    if (std::string(info.id) == "route-change" && params.target == kNoNode) {
+        return "algoritmo requer no de destino (C-1)";
     }
     return "";
 }

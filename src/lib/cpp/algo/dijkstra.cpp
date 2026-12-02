@@ -1,8 +1,6 @@
 #include "algo/algos.hpp"
+#include "algo/heap_minimo.hpp"
 
-#include <functional>
-#include <queue>
-#include <utility>
 #include <vector>
 
 namespace gv {
@@ -40,21 +38,29 @@ Trace run_dijkstra(const Graph& g, const AlgoParams& params) {
     std::vector<int> resolvido(ncap, 0);
     std::vector<bool> edge_done(ecap, false);
 
+    HeapMinimo Q(ncap);
+    for (NodeId nid : g.nodes()) {
+        Q.push(nid, kInf);
+        trace.steps.push_back(Step{StepType::SetLabel, nid, kNoNode, kNoEdge, LabelSlot::Dist, kInf, 0, true, {}});
+        trace.steps.push_back(Step{StepType::Push, nid, kNoNode, kNoEdge, LabelSlot::Dist, kInf, 0, true, {}});
+    }
+
     distance[s] = 0.0;
     trace.result.dist[s] = 0.0;
-
-    using HeapEntry = std::pair<double, NodeId>;
-    std::priority_queue<HeapEntry, std::vector<HeapEntry>, std::greater<HeapEntry>> Q;
-    Q.push({0.0, s});
+    Q.decrease_key(s, 0.0);
 
     trace.steps.push_back(Step{StepType::SetLabel, s, kNoNode, kNoEdge, LabelSlot::Dist, 0.0, 0, true, {}});
     trace.steps.push_back(Step{StepType::Discover, s, kNoNode, kNoEdge, LabelSlot::Dist, 0.0, 0, true, {}});
     trace.steps.push_back(Step{StepType::Push, s, kNoNode, kNoEdge, LabelSlot::Dist, 0.0, 0, false, {}});
 
     while (!Q.empty()) {
-        NodeId v = Q.top().second;
-        Q.pop();
+        auto top_item = Q.pop();
+        double custo_v = top_item.dist;
+        NodeId v = top_item.node;
 
+        if (custo_v == kInf) {
+            break;
+        }
         if (resolvido[v] == 1) {
             continue;
         }
@@ -89,7 +95,7 @@ Trace run_dijkstra(const Graph& g, const AlgoParams& params) {
                     trace.result.dist[u] = distance[u];
                     trace.result.parent[u] = v;
                     trace.result.parent_edge[u] = e;
-                    Q.push({distance[u], u});
+                    Q.decrease_key(u, distance[u]);
 
                     if (first_discover) {
                         trace.steps.push_back(Step{StepType::Discover, u, kNoNode, kNoEdge, LabelSlot::Dist, 0.0, 5, true, {}});
