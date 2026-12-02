@@ -27,6 +27,9 @@ public:
     char file_path_buf[128] = "graph.txt";
     bool file_edit_mode = false;
 
+    char time_limit_buf[32] = "";
+    bool time_edit_mode = false;
+
     Rectangle canvas_rect() const;
     bool blocks_canvas() const;
 

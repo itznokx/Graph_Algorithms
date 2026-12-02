@@ -97,7 +97,7 @@ Rectangle Panels::canvas_rect() const {
 }
 
 bool Panels::blocks_canvas() const {
-    return dropdown_open || weight_edit_mode || file_edit_mode;
+    return dropdown_open || weight_edit_mode || file_edit_mode || time_edit_mode;
 }
 
 void Panels::draw(AppMode& mode, Graph& g, Layout& layout, Editor& editor, Player& player, std::string& status_msg) {
@@ -315,6 +315,19 @@ void Panels::draw(AppMode& mode, Graph& g, Layout& layout, Editor& editor, Playe
     if (!is_edit) GuiEnable();
     y += 34.0f;
 
+    // Tempo maximo (T) exclusivo para o algoritmo Labirinto (rat-lab)
+    const bool is_rat_lab = (std::string(info.id) == "rat-lab");
+    if (is_rat_lab) {
+        if (!is_edit) GuiDisable();
+        DrawText("Tempo max (T):", px + 12, static_cast<int>(y + 6), 13, Color{45, 52, 60, 255});
+        if (GuiTextBox(Rectangle{static_cast<float>(px + 124), y, static_cast<float>(kRightPanelWidth - 136), 24},
+                       time_limit_buf, sizeof(time_limit_buf), time_edit_mode)) {
+            time_edit_mode = !time_edit_mode;
+        }
+        if (!is_edit) GuiEnable();
+        y += 30.0f;
+    }
+
     // Botao Run
     if (!is_edit) GuiDisable();
     if (GuiButton(Rectangle{static_cast<float>(px + 12), y, static_cast<float>(kRightPanelWidth - 24), 30}, "Executar (Run)")) {
@@ -324,19 +337,32 @@ void Panels::draw(AppMode& mode, Graph& g, Layout& layout, Editor& editor, Playe
             AlgoParams params;
             params.start = editor.start_node;
             params.target = editor.target_node;
-            std::string err = validate(g, info, params);
-            if (!err.empty()) {
-                status_msg = "Erro: " + err;
-            } else {
-                Trace tr = info.run(g, params);
-                if (!tr.ok) {
-                    status_msg = "Erro: " + tr.error;
+            bool params_ok = true;
+            if (is_rat_lab && time_limit_buf[0] != '\0') {
+                char* endptr = nullptr;
+                double parsed_t = std::strtod(time_limit_buf, &endptr);
+                if (endptr == time_limit_buf || *endptr != '\0' || parsed_t < 0.0 || !std::isfinite(parsed_t)) {
+                    status_msg = "Erro: tempo maximo (T) invalido";
+                    params_ok = false;
                 } else {
-                    status_msg = std::string("Executando: ") + info.name;
+                    params.max_time = parsed_t;
                 }
-                player.load(g, std::move(tr));
-                player.set_speed(speed);
-                mode = AppMode::Run;
+            }
+            if (params_ok) {
+                std::string err = validate(g, info, params);
+                if (!err.empty()) {
+                    status_msg = "Erro: " + err;
+                } else {
+                    Trace tr = info.run(g, params);
+                    if (!tr.ok) {
+                        status_msg = "Erro: " + tr.error;
+                    } else {
+                        status_msg = std::string("Executando: ") + info.name;
+                    }
+                    player.load(g, std::move(tr));
+                    player.set_speed(speed);
+                    mode = AppMode::Run;
+                }
             }
         }
     }

@@ -59,6 +59,7 @@ struct AlgoParams {
     NodeId start = kNoNode;
     NodeId target = kNoNode;
     bool legacy_dfs_root_order = false;
+    double max_time = kInf;
 };
 
 struct AlgoResult {

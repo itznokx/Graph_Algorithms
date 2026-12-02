@@ -98,6 +98,7 @@ int main(int argc, char** argv) {
             panels.dropdown_open = false;
             panels.weight_edit_mode = false;
             panels.file_edit_mode = false;
+            panels.time_edit_mode = false;
         }
 
         if (mode == gv::AppMode::Edit) {

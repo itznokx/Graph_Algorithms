@@ -78,6 +78,18 @@ const std::vector<AlgoInfo>& algorithm_registry() {
             FrontierKind::MinHeap,
             {""},
             &run_route_change
+        },
+        {
+            "rat-lab",
+            "Labirinto",
+            true,
+            false,
+            true,
+            false,
+            true,
+            FrontierKind::MinHeap,
+            {""},
+            &run_rat_lab
         }
     };
     return reg;
