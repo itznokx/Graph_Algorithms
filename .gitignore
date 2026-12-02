@@ -8,3 +8,5 @@ visualizer-lib/build//external/
 visualizer-lib/*
 tests/
 legacy/
+Doc/
+third_party/
