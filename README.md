@@ -10,11 +10,11 @@
 
 This reposity was made to implement the codes from my CC Graph Algorithms College Course.
 
-# Estados Visuais de Vértices e Arestas
+## Estados Visuais de Vértices e Arestas
 
 Este documento descreve os estados visuais utilizados pelo renderizador do projeto (`src/lib/cpp/viz/theme.hpp` e `src/lib/cpp/viz/renderer.cpp`), incluindo cor (nome e código hexadecimal), estilo de linha/borda e espessura.
 
-## Vértices (`NodeVis`)
+### Vértices (`NodeVis`)
 
 Todos os vértices possuem raio base de `20.0 px`, texto centralizado em **Branco (`#FFFFFF`)** e borda circular externa na cor **Grafite (`#262A30`)**.
 
@@ -28,7 +28,7 @@ Todos os vértices possuem raio base de `20.0 px`, texto centralizado em **Branc
 
 ---
 
-## Arestas (`EdgeVis`)
+### Arestas (`EdgeVis`)
 
 Em grafos direcionados com arestas bidirecionais (`u -> v` e `v -> u`), as linhas são desenhadas como curvas quadráticas de Bézier com seta direcional; nos demais casos, como segmentos retos. O estilo tracejado utiliza segmentos de `8.0 px` com espaçamento de `6.0 px`.
 

@@ -8,8 +8,6 @@
 
 namespace gv {
 
-// Heap Minimo indexado para algoritmos de caminhos minimos (Dijkstra / Desvio de Rota).
-// Permite insercao, extracao do minimo e decrease_key em O(log V).
 class HeapMinimo {
 public:
     struct Item {
