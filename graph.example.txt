@@ -1,0 +1,14 @@
+graph directed=1 weighted=1
+node 0 A 0 0
+node 1 B 0 0
+node 2 C 0 0
+node 3 D 0 0
+node 4 E 0 0
+node 5 F 0 0
+node 6 G 0 0
+edge 0 1 2
+edge 1 2 3
+edge 2 3 1
+edge 3 4 4
+edge 4 5 2.5
+edge 0 6 5

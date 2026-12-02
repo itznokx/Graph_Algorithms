@@ -1,0 +1,16 @@
+# Caso 2 de route-change-description.pdf: N=6, M=7, C=2, K=5
+# No visualizador: Origem = 5 (K), Destino = 1 (C - 1) -> Custo minimo esperado: 6
+graph directed=0 weighted=1
+node 0 0
+node 1 1
+node 2 2
+node 3 3
+node 4 4
+node 5 5
+edge 5 2 1
+edge 2 1 10
+edge 1 0 1
+edge 3 0 2
+edge 3 4 2
+edge 3 5 3
+edge 5 4 2
